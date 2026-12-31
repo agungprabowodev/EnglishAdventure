@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#6c63ff">
+<title>English Adventure — Level 1</title>
+<style>
+:root{--purple:#6c63ff;--pink:#ff78b7;--yellow:#ffd75e;--mint:#68dfc1;--ink:#29264a;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;background:linear-gradient(135deg,#e9e7ff,#fff0f7 55%,#e7fff6);color:var(--ink);min-height:100vh}
+button,select,input{font:inherit}button{cursor:pointer;border:0;border-radius:18px;padding:13px 18px;font-weight:800;transition:transform .12s}button:active{transform:scale(.97)}
+.app{max-width:850px;margin:auto;padding:18px 14px 32px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{font-size:clamp(1.35rem,4vw,2rem);font-weight:950;letter-spacing:-.5px}.brand span{color:var(--purple)}.tiny{font-size:.83rem;color:#77718d;font-weight:700}
+.card{background:#ffffffed;border:2px solid #fff;border-radius:28px;padding:clamp(18px,4vw,30px);box-shadow:0 12px 35px #6158a51a;margin-top:18px}
+.hero{text-align:center;overflow:hidden;position:relative}.emoji{font-size:clamp(3rem,10vw,5.5rem);line-height:1.2}.hero h1{font-size:clamp(1.7rem,6vw,2.6rem);margin:8px 0}.hero p{max-width:550px;margin:0 auto 20px;color:#716b89;font-weight:650}
+.primary{background:var(--purple);color:white;box-shadow:0 5px 0 #4941c8}.secondary{background:#eeeaff;color:#5149c9}.yellow{background:var(--yellow);color:#6b4b00}.pink{background:#ffe0ef;color:#a3336c}
+.settings{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;margin:18px 0}.field label{display:block;font-size:.88rem;font-weight:850;margin-bottom:7px}.field select,.field input{width:100%;border:2px solid #e7e3ff;border-radius:14px;padding:11px;background:white;color:var(--ink);font-weight:700}
+.topicwrap{display:flex;flex-wrap:wrap;gap:8px}.topic{background:#f3f0ff;color:#5149c9;border:2px solid transparent;padding:9px 12px;border-radius:999px;font-size:.88rem}.topic.active{background:#e0fff5;border-color:#68dfc1;color:#147b61}
+.hidden{display:none!important}.quizhead{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.progress{height:10px;background:#eee9ff;border-radius:99px;overflow:hidden;margin:15px 0}.progress div{height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));width:0;transition:width .25s}
+.question{text-align:center;padding:12px 0}.question .qemoji{font-size:4rem}.question h2{font-size:clamp(1.35rem,5vw,2rem);line-height:1.35;margin:12px 0}.question .hint{color:#817a99;font-weight:700}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-top:20px}.answer{background:#fff;border:3px solid #e9e5ff;border-radius:20px;padding:16px 10px;min-height:70px;color:var(--ink);font-weight:850;font-size:1.05rem;box-shadow:0 4px 0 #e5e0fa}.answer:hover{border-color:#aaa2ff}.answer.correct{background:#dffbf1;border-color:#49c99f;color:#147b61}.answer.wrong{background:#ffe5ec;border-color:#ff8aaa;color:#a72c50}
+.feedback{border-radius:20px;padding:16px;margin-top:18px;font-weight:750}.feedback.good{background:#e2fff4;color:#13765c}.feedback.bad{background:#fff0d3;color:#8a5b00}.feedback h3{margin:0 0 7px}.feedback p{margin:6px 0;line-height:1.5}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.scorebig{font-size:clamp(2.8rem,10vw,5rem);font-weight:1000;color:var(--purple)}.result{text-align:center}.review{text-align:left;background:#f8f6ff;border-radius:16px;padding:13px;margin:10px 0}.review strong{display:block;margin-bottom:6px}.footer{text-align:center;padding:20px 8px;color:#807994;font-size:.8rem;font-weight:700}
+@media(max-width:480px){.app{padding:12px}.card{border-radius:22px}.answers{grid-template-columns:1fr 1fr}.answer{padding:13px 8px}}
+</style>
+</head>
+<body>
+<div class="app">
+ <header class="top"><div class="brand">🌈 English <span>Adventure</span></div><div class="tiny">LEVEL 1 • KELAS 1 SD</div></header>
+ <section id="home" class="card hero">
+  <div class="emoji">🦄📚⭐</div><h1>Ready to play & learn?</h1>
+  <p>Latihan Bahasa Inggris seru untuk persiapan Grand Final. Pilih pengaturan, jawab pertanyaan, dan lihat hasil serta pembahasan langsung!</p>
+  <div style="text-align:left">
+   <h3>⚙️ Atur latihanmu</h3>
+   <div class="settings">
+    <div class="field"><label for="count">Jumlah soal</label><select id="count"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>40</option></select></div>
+    <div class="field"><label for="level">Kesulitan</label><select id="level"><option value="easy">⭐ Easy</option><option value="medium" selected>⭐⭐ Medium</option><option value="hard">⭐⭐⭐ Challenge</option><option value="mixed">🎲 Mixed</option></select></div>
+    <div class="field"><label for="mode">Mode latihan</label><select id="mode"><option value="instant" selected>Belajar (bahas langsung)</option><option value="exam">Simulasi (hasil di akhir)</option></select></div>
+   </div>
+   <label style="display:block;font-weight:850;margin-bottom:9px">Pilih topik (boleh lebih dari satu)</label>
+   <div id="topics" class="topicwrap"></div>
+   <div style="margin-top:18px;padding:14px;background:#f8f6ff;border-radius:18px">
+    <h3 style="margin:0 0 8px">🧩 Bank soal fleksibel</h3>
+    <p class="tiny" style="margin:0 0 10px">Impor soal buatan AI dalam format JSON. Bank tambahan tersimpan di browser perangkat ini.</p>
+    <input id="jsonFile" type="file" accept=".json,application/json" style="width:100%;margin-bottom:10px">
+    <textarea id="jsonPaste" rows="4" placeholder='Tempel JSON soal di sini…' style="width:100%;padding:10px;border:2px solid #e7e3ff;border-radius:12px;font: .9rem monospace"></textarea>
+    <div class="actions" style="margin-top:10px">
+     <button class="secondary" onclick="importPasted()">📥 Import JSON</button>
+     <button class="yellow" onclick="downloadTemplate()">📄 Download Template</button>
+     <button class="pink" onclick="exportBank()">📤 Export Bank Soal</button>
+    </div>
+    <div id="importStatus" class="tiny" style="margin-top:8px"></div>
+   </div>
+  </div>
+  <button class="primary" style="margin-top:22px;font-size:1.1rem" onclick="startQuiz()">🚀 Start Adventure!</button>
+ </section>
+ <section id="quiz" class="card hidden">
+  <div class="quizhead"><strong id="counter">Question 1</strong><span class="yellow" style="padding:8px 12px;border-radius:99px;font-weight:900" id="score">⭐ 0</span></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="question"><div class="qemoji" id="qemoji">🐱</div><div class="hint" id="hint"></div><h2 id="prompt"></h2></div>
+  <div id="answers" class="answers"></div>
+  <div id="feedback" class="feedback hidden"></div>
+  <div class="actions"><button id="next" class="primary hidden" onclick="nextQuestion()">Next ➜</button><button id="finish" class="primary hidden" onclick="showResult()">See Results 🎉</button></div>
+ </section>
+ <section id="result" class="card result hidden">
+  <div class="emoji" id="resultEmoji">🏆</div><h1>Adventure Complete!</h1><div class="scorebig" id="percent">100%</div><h2 id="resultText">Amazing!</h2><p id="resultDetails"></p>
+  <div id="review"></div><div class="actions"><button class="primary" onclick="startQuiz()">🔁 Try Again</button><button class="secondary" onclick="goHome()">⚙️ Settings</button></div>
+ </section>
+ <div class="footer">Made for little learners 💜 • A fun practice app, not an official competition paper.</div>
+</div>
+<script>
+const bank=[
+{topic:"Colors",level:"easy",emoji:"🎨",q:"What color is the sun in this picture? ☀️",hint:"Choose the color.",a:["Yellow","Blue","Green","Pink"],c:0,why:"The sun is often drawn yellow. Yellow = kuning."},
+{topic:"Colors",level:"easy",emoji:"🔴",q:"What color is a tomato?",hint:"A ripe tomato.",a:["Purple","Red","Black","White"],c:1,why:"A ripe tomato is red. Red = merah."},
+{topic:"Colors",level:"medium",emoji:"🍃",q:"Grass is usually ____.",hint:"Look at the leaves.",a:["Orange","Green","Pink","Blue"],c:1,why:"Grass is green. Green = hijau."},
+{topic:"Colors",level:"hard",emoji:"🌈",q:"Which color comes after blue in a rainbow?",hint:"Rainbow order: red, orange, yellow, green, blue, ...",a:["Violet","Yellow","Green","Orange"],c:0,why:"Violet (ungu) comes after blue in the usual rainbow sequence."},
+{topic:"Numbers",level:"easy",emoji:"🐥🐥🐥",q:"How many chicks are there?",hint:"Count them: 1, 2, 3…",a:["Two","Three","Four","Five"],c:1,why:"There are three chicks. Three = tiga."},
+{topic:"Numbers",level:"medium",emoji:"🍎🍎🍎🍎🍎",q:"What number is five?",hint:"Choose the digit.",a:["3","4","5","6"],c:2,why:"Five is written as 5."},
+{topic:"Numbers",level:"hard",emoji:"🔢",q:"What number comes after twelve?",hint:"11, 12, ...",a:["Ten","Eleven","Thirteen","Fourteen"],c:2,why:"Thirteen (13) comes after twelve (12)."},
+{topic:"Animals",level:"easy",emoji:"🐱",q:"What animal says 'meow'?",hint:"A pet that likes fish.",a:["Dog","Cat","Cow","Duck"],c:1,why:"A cat says 'meow'. Cat = kucing."},
+{topic:"Animals",level:"easy",emoji:"🐶",q:"Which animal is a dog?",hint:"Choose the English word.",a:["Bird","Fish","Dog","Rabbit"],c:2,why:"Dog means anjing."},
+{topic:"Animals",level:"medium",emoji:"🦆",q:"A duck can ____.",hint:"What does a duck do in water?",a:["Swim","Read","Drive","Sing"],c:0,why:"A duck can swim. Swim = berenang."},
+{topic:"Animals",level:"hard",emoji:"🐄",q:"A baby cow is called a ____.",hint:"A young farm animal.",a:["Kitten","Puppy","Calf","Chick"],c:2,why:"A baby cow is a calf. Kitten = anak kucing; puppy = anak anjing; chick = anak ayam."},
+{topic:"Body",level:"easy",emoji:"👀",q:"We see with our ____.",hint:"Point to your eyes.",a:["Ears","Eyes","Nose","Hands"],c:1,why:"We see with our eyes. Eyes = mata."},
+{topic:"Body",level:"medium",emoji:"👂",q:"We hear with our ____.",hint:"They are on the sides of our head.",a:["Ears","Feet","Eyes","Mouth"],c:0,why:"We hear with our ears. Ears = telinga."},
+{topic:"Body",level:"hard",emoji:"🦷",q:"We use our teeth to ____ food.",hint:"What do you do before swallowing?",a:["Walk","Chew","Listen","Smell"],c:1,why:"We chew food with our teeth. Chew = mengunyah."},
+{topic:"Family",level:"easy",emoji:"👨‍👩‍👧",q:"Your mother's husband is your ____.",hint:"A family member.",a:["Brother","Father","Uncle","Grandpa"],c:1,why:"Your mother's husband is your father (ayah)."},
+{topic:"Family",level:"medium",emoji:"👧",q:"Your father's daughter is your ____.",hint:"If you are a girl, this can be you or your sister.",a:["Sister","Mother","Aunt","Cousin"],c:0,why:"Your father's daughter can be his daughter, your sister (if not you)."},
+{topic:"Family",level:"hard",emoji:"👵",q:"Your mother's mother is your ____.",hint:"Your grandmother on your mother's side.",a:["Aunt","Grandmother","Cousin","Sister"],c:1,why:"Your mother's mother is your grandmother (nenek)."},
+{topic:"Food",level:"easy",emoji:"🍌",q:"What fruit is yellow and long?",hint:"A monkey may like it!",a:["Banana","Apple","Grape","Orange"],c:0,why:"A banana is yellow and long. Banana = pisang."},
+{topic:"Food",level:"medium",emoji:"🥛",q:"I drink ____ every morning.",hint:"A white drink.",a:["Bread","Milk","Rice","Egg"],c:1,why:"Milk is a drink. Milk = susu."},
+{topic:"Food",level:"hard",emoji:"🍞",q:"Which one is NOT a fruit?",hint:"Think: food made from flour.",a:["Mango","Bread","Apple","Grape"],c:1,why:"Bread is not a fruit; it is made from flour. Bread = roti."},
+{topic:"School",level:"easy",emoji:"✏️",q:"What do you use to write?",hint:"A school item.",a:["Pencil","Chair","Bag","Ruler"],c:0,why:"We use a pencil to write. Pencil = pensil."},
+{topic:"School",level:"medium",emoji:"📖",q:"We read a ____.",hint:"It has pages.",a:["Book","Shoes","Window","Pencil"],c:0,why:"We read a book. Book = buku."},
+{topic:"School",level:"hard",emoji:"📏",q:"A ruler is used to ____.",hint:"It helps us with length.",a:["Cut paper","Measure","Eat","Sleep"],c:1,why:"A ruler is used to measure length. Measure = mengukur."},
+{topic:"Greetings",level:"easy",emoji:"👋",q:"What do you say when you meet someone in the morning?",hint:"A morning greeting.",a:["Good night","Good morning","Goodbye","Thank you"],c:1,why:"Say 'Good morning' in the morning. Selamat pagi."},
+{topic:"Greetings",level:"medium",emoji:"🙏",q:"Someone gives you a gift. You say ____.",hint:"A polite expression.",a:["Sorry","Hello","Thank you","Good night"],c:2,why:"We say 'Thank you' to show gratitude. Terima kasih."},
+{topic:"Greetings",level:"hard",emoji:"🚪",q:"You are leaving your friend. You say ____.",hint:"A word for leaving.",a:["Goodbye","Welcome","Please","Good morning"],c:0,why:"Goodbye means sampai jumpa/selamat tinggal."},
+{topic:"Actions",level:"easy",emoji:"🏃",q:"What is the action? The boy can ____.",hint:"He is moving fast on his feet.",a:["Run","Sleep","Eat","Cry"],c:0,why:"Run = berlari."},
+{topic:"Actions",level:"medium",emoji:"💤",q:"At night, I ____.",hint:"I close my eyes in bed.",a:["Jump","Sleep","Play","Read"],c:1,why:"At night, we usually sleep. Sleep = tidur."},
+{topic:"Actions",level:"hard",emoji:"👏",q:"Please ____ your hands.",hint:"Make a sound with your palms.",a:["Clap","Draw","Drink","Open"],c:0,why:"Clap your hands = tepuk tangan."},
+{topic:"Prepositions",level:"easy",emoji:"🐟 🫙",q:"The fish is ____ the bowl.",hint:"Inside the bowl.",a:["In","On","Under","Behind"],c:0,why:"'In' means di dalam."},
+{topic:"Prepositions",level:"medium",emoji:"📚⬆️",q:"The book is ____ the table.",hint:"It touches the top surface.",a:["Under","On","In","Behind"],c:1,why:"'On the table' means di atas meja."},
+{topic:"Prepositions",level:"hard",emoji:"🐈🪑",q:"The cat is ____ the chair (below it).",hint:"Below = di bawah.",a:["On","In","Under","Beside"],c:2,why:"'Under' means di bawah."},
+{topic:"Grammar",level:"easy",emoji:"🐦",q:"This ____ a bird.",hint:"Choose: is / are.",a:["Am","Is","Are","Be"],c:1,why:"Use 'is' with one thing: This is a bird."},
+{topic:"Grammar",level:"medium",emoji:"👦",q:"I ____ a student.",hint:"Choose the correct 'to be' verb.",a:["Is","Are","Am","Be"],c:2,why:"Use 'am' with I: I am a student."},
+{topic:"Grammar",level:"hard",emoji:"🐰🐰",q:"These ____ rabbits.",hint:"Plural: more than one.",a:["Is","Am","Are","Be"],c:2,why:"Use 'are' with these and plural nouns: These are rabbits."},
+{topic:"Vocabulary",level:"easy",emoji:"🏠",q:"Where do you live? I live in a ____.",hint:"A place to live.",a:["House","School","Zoo","Shop"],c:0,why:"House = rumah."},
+{topic:"Vocabulary",level:"medium",emoji:"🌧️",q:"It is raining. I need an ____.",hint:"It keeps you dry.",a:["Umbrella","Apple","Pencil","Ball"],c:0,why:"An umbrella keeps us dry in the rain. Umbrella = payung."},
+{topic:"Vocabulary",level:"hard",emoji:"🌙",q:"The opposite of 'big' is ____.",hint:"A small-sized thing.",a:["Tall","Long","Small","Fast"],c:2,why:"Big ↔ small. Small = kecil."},
+{topic:"Shapes",level:"easy",emoji:"🔺",q:"What shape is this? 🔺",hint:"It has three sides.",a:["Circle","Square","Triangle","Rectangle"],c:2,why:"Triangle = segitiga."},
+{topic:"Shapes",level:"medium",emoji:"⚪",q:"A circle has ____ corners.",hint:"It is round.",a:["One","Two","Three","Zero"],c:3,why:"A circle has zero corners (no corners)."},
+{topic:"Shapes",level:"hard",emoji:"🟦",q:"A square has ____ equal sides.",hint:"Count the sides.",a:["Three","Four","Five","Six"],c:1,why:"A square has four equal sides. Equal = sama panjang."}
+
+{topic:"Weather",level:"easy",emoji:"☀️",q:"The weather is sunny. The sky is ____.",hint:"The color of a clear sky.",a:["Blue","Brown","Black","Pink"],c:0,why:"A clear sky is usually blue. Blue = biru."},
+{topic:"Weather",level:"medium",emoji:"☁️",q:"There are many clouds. It is ____.",hint:"Cloudy weather.",a:["Cloudy","Hot","Snowy","Windy"],c:0,why:"Cloudy means berawan."},
+{topic:"Weather",level:"hard",emoji:"🌬️",q:"The leaves are moving because it is ____.",hint:"Air is moving.",a:["Windy","Sunny","Dry","Warm"],c:0,why:"Windy means berangin."},
+{topic:"Clothes",level:"easy",emoji:"👕",q:"What do you wear on your body?",hint:"A piece of clothing.",a:["Shirt","Plate","Book","Spoon"],c:0,why:"A shirt is clothing. Shirt = baju."},
+{topic:"Clothes",level:"medium",emoji:"👟",q:"I wear shoes on my ____.",hint:"The bottom part of your legs.",a:["Hands","Feet","Head","Ears"],c:1,why:"We wear shoes on our feet. Feet = kaki."},
+{topic:"Clothes",level:"hard",emoji:"🧤",q:"We wear gloves on our ____.",hint:"They have fingers.",a:["Hands","Knees","Eyes","Neck"],c:0,why:"Gloves cover our hands. Hands = tangan."},
+{topic:"Days",level:"easy",emoji:"📅",q:"What day comes after Monday?",hint:"Tuesday is next.",a:["Sunday","Tuesday","Friday","Saturday"],c:1,why:"Tuesday comes after Monday. Selasa."},
+{topic:"Days",level:"medium",emoji:"📅",q:"What day comes before Friday?",hint:"One day earlier.",a:["Thursday","Sunday","Monday","Saturday"],c:0,why:"Thursday comes before Friday. Kamis."},
+{topic:"Days",level:"hard",emoji:"🗓️",q:"How many days are there in a week?",hint:"Count Monday to Sunday.",a:["Five","Six","Seven","Eight"],c:2,why:"There are seven days in a week."},
+{topic:"Rooms",level:"easy",emoji:"🛏️",q:"Where do you sleep?",hint:"A room with a bed.",a:["Bedroom","Kitchen","Bathroom","Garden"],c:0,why:"We sleep in a bedroom. Bedroom = kamar tidur."},
+{topic:"Rooms",level:"medium",emoji:"🍳",q:"Mother cooks in the ____.",hint:"A room for cooking.",a:["Kitchen","Bedroom","Garage","Classroom"],c:0,why:"We cook in the kitchen. Kitchen = dapur."},
+{topic:"Rooms",level:"hard",emoji:"🛁",q:"We take a bath in the ____.",hint:"A room with a bath or shower.",a:["Bathroom","Living room","Dining room","Bedroom"],c:0,why:"Bathroom = kamar mandi."},
+{topic:"Transport",level:"easy",emoji:"🚌",q:"What vehicle takes children to school?",hint:"A big yellow vehicle in many places.",a:["School bus","Boat","Bicycle","Train"],c:0,why:"A school bus takes children to school."},
+{topic:"Transport",level:"medium",emoji:"🚲",q:"A bicycle has ____ wheels.",hint:"One wheel in front and one behind.",a:["One","Two","Three","Four"],c:1,why:"A bicycle has two wheels."},
+{topic:"Transport",level:"hard",emoji:"✈️",q:"An airplane travels in the ____.",hint:"Above the clouds.",a:["Sky","Sea","Road","Forest"],c:0,why:"An airplane flies in the sky. Sky = langit."},
+{topic:"Feelings",level:"easy",emoji:"😊",q:"I got a present. I feel ____.",hint:"A happy face.",a:["Happy","Sad","Angry","Sleepy"],c:0,why:"Happy means senang/bahagia."},
+{topic:"Feelings",level:"medium",emoji:"😴",q:"It is late. I feel ____.",hint:"I want to sleep.",a:["Sleepy","Hungry","Angry","Thirsty"],c:0,why:"Sleepy means mengantuk."},
+{topic:"Feelings",level:"hard",emoji:"🥪",q:"I have not eaten. I am ____.",hint:"My tummy wants food.",a:["Hungry","Thirsty","Cold","Happy"],c:0,why:"Hungry means lapar."},
+{topic:"Nature",level:"easy",emoji:"🌳",q:"A tree is a ____.",hint:"It grows in nature.",a:["Plant","Toy","Vehicle","Food"],c:0,why:"A tree is a plant. Plant = tumbuhan."},
+{topic:"Nature",level:"medium",emoji:"🌼",q:"A flower grows in the ____.",hint:"Plants grow here.",a:["Garden","Pencil case","Cup","Shoes"],c:0,why:"Flowers can grow in a garden. Garden = kebun."},
+{topic:"Nature",level:"hard",emoji:"🌱",q:"Plants need water and ____ to grow.",hint:"The sun gives it.",a:["Sunlight","Candy","Shoes","Music"],c:0,why:"Plants need sunlight and water to grow."},
+{topic:"Household",level:"easy",emoji:"🪑",q:"You sit on a ____.",hint:"Furniture with a seat.",a:["Chair","Lamp","Door","Clock"],c:0,why:"Chair = kursi."},
+{topic:"Household",level:"medium",emoji:"🕰️",q:"A clock tells us the ____.",hint:"What time is it?",a:["Time","Color","Taste","Name"],c:0,why:"A clock tells the time. Time = waktu."},
+{topic:"Household",level:"hard",emoji:"🧹",q:"We use a broom to ____ the floor.",hint:"Make the floor clean.",a:["Sweep","Read","Drink","Draw"],c:0,why:"A broom is used to sweep. Sweep = menyapu."},
+{topic:"Pronouns",level:"easy",emoji:"👧",q:"This is Ana. ____ is my friend.",hint:"Use a pronoun for a girl.",a:["He","She","It","They"],c:1,why:"Use 'she' for a girl or woman."},
+{topic:"Pronouns",level:"medium",emoji:"👦",q:"This is Ben. ____ is seven years old.",hint:"Use a pronoun for a boy.",a:["She","He","We","It"],c:1,why:"Use 'he' for a boy or man."},
+{topic:"Pronouns",level:"hard",emoji:"👧👦",q:"Rina and I are friends. ____ play together.",hint:"The pronoun includes me and another person.",a:["They","We","He","She"],c:1,why:"'We' means I and one or more other people."},
+{topic:"Articles",level:"easy",emoji:"🍎",q:"It is ____ apple.",hint:"Apple begins with a vowel sound.",a:["A","An","The","Are"],c:1,why:"Use 'an' before a vowel sound: an apple."},
+{topic:"Articles",level:"medium",emoji:"🐶",q:"I see ____ dog.",hint:"Dog begins with a consonant sound.",a:["An","A","Am","Are"],c:1,why:"Use 'a' before a consonant sound: a dog."},
+{topic:"Articles",level:"hard",emoji:"☂️",q:"This is ____ umbrella.",hint:"Umbrella begins with a vowel sound.",a:["A","An","Is","The are"],c:1,why:"Use 'an' before a vowel sound: an umbrella."},
+{topic:"Plural",level:"easy",emoji:"🍊🍊",q:"One orange, two ____.",hint:"Add -s.",a:["Orange","Oranges","Orangies","Orang"],c:1,why:"The plural of orange is oranges."},
+{topic:"Plural",level:"medium",emoji:"📦📦📦",q:"One box, two ____.",hint:"Add -es.",a:["Boxs","Boxes","Boxies","Box"],c:1,why:"The plural of box is boxes."},
+{topic:"Plural",level:"hard",emoji:"👶👶",q:"One child, two ____.",hint:"This is an irregular plural.",a:["Childs","Children","Childes","Child"],c:1,why:"Children is the plural form of child."},
+{topic:"Question Words",level:"easy",emoji:"❓",q:"____ is your name?",hint:"Ask for someone's name.",a:["What","Where","How many","Who"],c:0,why:"'What is your name?' asks for a name."},
+{topic:"Question Words",level:"medium",emoji:"🏫",q:"____ is your school?",hint:"Ask about a place.",a:["Where","What","Who","When"],c:0,why:"'Where' asks about a place."},
+{topic:"Question Words",level:"hard",emoji:"🎂",q:"____ are you? I am seven.",hint:"Ask about age.",a:["How old","How many","Where","What color"],c:0,why:"'How old are you?' asks someone's age."},
+{topic:"Commands",level:"easy",emoji:"🧍",q:"Teacher says: 'Stand ____!'",hint:"Get up on your feet.",a:["Up","Down","In","On"],c:0,why:"Stand up means berdiri."},
+{topic:"Commands",level:"medium",emoji:"🤫",q:"Teacher says: 'Be ____!'",hint:"Please don't make noise.",a:["Quiet","Loud","Hungry","Fast"],c:0,why:"Be quiet means harap tenang."},
+{topic:"Commands",level:"hard",emoji:"📕",q:"'Open your book' means ____.",hint:"Translate the instruction.",a:["Tutup bukumu","Buka bukumu","Baca pensilmu","Ambil tasmu"],c:1,why:"Open your book = buka bukumu."},
+{topic:"Occupations",level:"easy",emoji:"👩‍🏫",q:"A person who teaches is a ____.",hint:"Someone at school.",a:["Teacher","Doctor","Farmer","Pilot"],c:0,why:"Teacher = guru."},
+{topic:"Occupations",level:"medium",emoji:"👨‍⚕️",q:"A doctor helps ____ people.",hint:"People who need medical care.",a:["Sick","Tall","Blue","Hungry only"],c:0,why:"A doctor helps sick people. Sick = sakit."},
+{topic:"Occupations",level:"hard",emoji:"👨‍✈️",q:"A pilot flies an ____.",hint:"A vehicle in the sky.",a:["Airplane","Bicycle","Bus","Boat"],c:0,why:"A pilot flies an airplane. Pilot = pilot."}
+];
+
+const customStorageKey="englishAdventureCustomQuestions_v1";
+function loadCustom(){try{return JSON.parse(localStorage.getItem(customStorageKey)||"[]")}catch(e){return []}}
+let customBank=loadCustom();
+function normalizeQuestion(q){
+ const topic=String(q.topic||"Vocabulary").trim();
+ const level=String(q.level||"medium").toLowerCase();
+ const prompt=String(q.q||q.question||"").trim();
+ const options=Array.isArray(q.a)?q.a:(Array.isArray(q.options)?q.options:null);
+ let correct=q.c!==undefined?q.c:q.correctIndex;
+ if(typeof correct==="string" && options) correct=options.findIndex(x=>String(x).trim().toLowerCase()===correct.trim().toLowerCase());
+ if(!prompt||!options||options.length<2||!Number.isInteger(Number(correct))||Number(correct)<0||Number(correct)>=options.length) throw Error("Setiap soal wajib punya q/question, a/options (min. 2 pilihan), dan c/correctIndex yang valid.");
+ return {topic,level:["easy","medium","hard"].includes(level)?level:"medium",emoji:String(q.emoji||"🧠"),q:prompt,hint:String(q.hint||"Choose the best answer."),a:options.map(String),c:Number(correct),why:String(q.why||q.explanation||"Review the correct answer and meaning.")};
+}
+function importQuestions(raw){
+ let parsed=JSON.parse(raw);if(!Array.isArray(parsed))parsed=parsed.questions;
+ if(!Array.isArray(parsed)||!parsed.length)throw Error("JSON harus berupa array soal atau objek {questions:[...] }.");
+ let accepted=parsed.map(normalizeQuestion);
+ customBank=[...customBank,...accepted];localStorage.setItem(customStorageKey,JSON.stringify(customBank));
+ refreshTopics();document.getElementById("importStatus").textContent=`🎉 Berhasil mengimpor ${accepted.length} soal. Total soal tambahan tersimpan: ${customBank.length}.`;
+}
+function importPasted(){try{importQuestions(document.getElementById("jsonPaste").value)}catch(e){document.getElementById("importStatus").textContent="⚠️ "+e.message}}
+document.getElementById("jsonFile").addEventListener("change",async ev=>{let f=ev.target.files[0];if(!f)return;try{importQuestions(await f.text())}catch(e){document.getElementById("importStatus").textContent="⚠️ "+e.message}});
+function downloadData(filename,data){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url)}
+function downloadTemplate(){downloadData("template-soal-english-adventure.json",[{topic:"Vocabulary",level:"easy",emoji:"🍎",q:"What fruit is this?",hint:"It is red.",a:["Apple","Banana","Orange","Grape"],c:0,why:"Apple means apel."}])}
+function exportBank(){downloadData("bank-soal-english-adventure.json",[...bank,...customBank])}
+function refreshTopics(){
+ const all=[...new Set([...bank,...customBank].map(q=>q.topic))];topicsEl.innerHTML="";
+ all.forEach(t=>{if(!chosenTopics.has(t))chosenTopics.add(t);let b=document.createElement("button");b.className="topic active";b.textContent="✓ "+t;b.onclick=()=>{if(chosenTopics.has(t)){chosenTopics.delete(t);b.classList.remove("active");b.textContent=t}else{chosenTopics.add(t);b.classList.add("active");b.textContent="✓ "+t}};topicsEl.appendChild(b)});
+}
+
+const topicNames=[...new Set(bank.map(x=>x.topic))];
+let chosenTopics=new Set(topicNames), questions=[], idx=0, score=0, answered=false, responses=[], mode="instant";
+const topicsEl=document.getElementById("topics");
+topicNames.forEach(t=>{let b=document.createElement("button");b.className="topic active";b.textContent="✓ "+t;b.onclick=()=>{if(chosenTopics.has(t)){chosenTopics.delete(t);b.classList.remove("active");b.textContent=t}else{chosenTopics.add(t);b.classList.add("active");b.textContent="✓ "+t}};topicsEl.appendChild(b)});
+refreshTopics();
+function startQuiz(){
+ let pool=[...bank,...customBank].filter(q=>chosenTopics.has(q.topic));if(!pool.length){alert("Pilih minimal satu topik ya!");return}
+ let level=document.getElementById("level").value;
+ if(level!=="mixed")pool=pool.filter(q=>q.level===level);
+ if(!pool.length){alert("Belum ada soal untuk level ini pada topik pilihan. Coba level Mixed ya!");return}
+ questions=[];let count=+document.getElementById("count").value;
+ pool=pool.sort(()=>Math.random()-.5);
+ while(questions.length<count){questions.push(...pool.sort(()=>Math.random()-.5));if(questions.length>count)questions=questions.slice(0,count)}
+ idx=0;score=0;answered=false;responses=[];mode=document.getElementById("mode").value;
+ document.getElementById("home").classList.add("hidden");document.getElementById("result").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");render();
+}
+function render(){
+ let q=questions[idx];answered=false;
+ document.getElementById("counter").textContent=`Question ${idx+1} / ${questions.length}`;
+ document.getElementById("score").textContent=`⭐ ${score}`;
+ document.getElementById("bar").style.width=`${idx/questions.length*100}%`;
+ document.getElementById("qemoji").textContent=q.emoji;
+ document.getElementById("hint").textContent=q.hint;
+ document.getElementById("prompt").textContent=q.q;
+ let a=document.getElementById("answers");a.innerHTML="";
+ q.a.forEach((txt,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+txt;b.onclick=()=>choose(i,b);a.appendChild(b)});
+ document.getElementById("feedback").classList.add("hidden");document.getElementById("next").classList.add("hidden");document.getElementById("finish").classList.add("hidden");
+}
+function choose(i,button){
+ if(answered)return;answered=true;let q=questions[idx],correct=i===q.c;if(correct)score++;
+ responses.push({q,choice:i,correct});
+ [...document.querySelectorAll(".answer")].forEach((b,n)=>{b.disabled=true;if(n===q.c)b.classList.add("correct");if(n===i&&!correct)b.classList.add("wrong")});
+ document.getElementById("score").textContent=`⭐ ${score}`;
+ if(mode==="instant"){let f=document.getElementById("feedback");f.className="feedback "+(correct?"good":"bad");f.innerHTML=`<h3>${correct?"🎉 Great job!":"💡 Good try!"}</h3><p><strong>Correct answer:</strong> ${q.a[q.c]}</p><p><strong>Explanation:</strong> ${q.why}</p>`;f.classList.remove("hidden")}
+ if(idx===questions.length-1)document.getElementById("finish").classList.remove("hidden");else document.getElementById("next").classList.remove("hidden");
+}
+function nextQuestion(){idx++;render()}
+function showResult(){
+ document.getElementById("quiz").classList.add("hidden");document.getElementById("result").classList.remove("hidden");
+ let pct=Math.round(score/questions.length*100);document.getElementById("percent").textContent=pct+"%";
+ document.getElementById("resultEmoji").textContent=pct>=90?"🏆":pct>=70?"🌟":"💪";
+ document.getElementById("resultText").textContent=pct>=90?"Superstar! Amazing work!":pct>=70?"Great job! Keep practicing!":"Good effort! You can do it!";
+ document.getElementById("resultDetails").textContent=`You got ${score} out of ${questions.length} questions correct. ${score===questions.length?"Perfect score!": "Practice makes progress!"}`;
+ let rev=document.getElementById("review");rev.innerHTML="<h3>📖 Review & Pembahasan</h3>";
+ responses.forEach((r,n)=>{let d=document.createElement("div");d.className="review";d.innerHTML=`<strong>${n+1}. ${r.q.q}</strong><div>${r.correct?"✅":"❌"} Your answer: ${r.q.a[r.choice]}</div><div>✔️ Correct: ${r.q.a[r.q.c]}</div><div style="color:#716b89;margin-top:5px">${r.q.why}</div>`;rev.appendChild(d)});
+}
+function goHome(){document.getElementById("result").classList.add("hidden");document.getElementById("home").classList.remove("hidden")}
+</script>
+</body></html>
